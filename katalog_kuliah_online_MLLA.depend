@@ -1,0 +1,41 @@
+# depslib dependency file v1.0
+1765825390 source:d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\main.cpp
+	"includes/app.h"
+
+1763817111 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\main.h
+	"parents.h"
+	"childs.h"
+	<iostream>
+
+1763813970 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\dll.h
+	"main.h"
+
+1763814143 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\sll.h
+	"main.h"
+
+1766232552 source:d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\src\setup.cpp
+	"../includes/app.h"
+
+1763901461 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\parents.h
+	"app.h"
+
+1763860368 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\childs.h
+	"app.h"
+
+1763899437 source:d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\src\childs.cpp
+	"../includes/app.h"
+
+1763901194 source:d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\src\parents.cpp
+	"../includes/app.h"
+
+1765825963 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\setup.h
+	"app.h"
+
+1766233428 d:\tugas\struktur_data\tubes\katalog_kuliah_online_mlla\includes\app.h
+	<iostream>
+	<iomanip>
+	<cmath>
+	"childs.h"
+	"parents.h"
+	"setup.h"
+
