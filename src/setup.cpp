@@ -505,8 +505,8 @@ void viewCatalog(ParentList L, int start, int countElm)
 {
     int i, n;
     string confirmation;
-    adrParent highest, lowest, p;
-    ParentList tempList;
+    adrParent p;
+    ParentList tempList, highest,lowest;
     createParentList(tempList);
 
     n = 0;
@@ -555,27 +555,85 @@ void viewCatalog(ParentList L, int start, int countElm)
     cout << "+------------+------------+" << endl;
     cout << endl;
 
-    highest = getHighestSCU(L);
-    lowest = getLowestSCU(L);
+    createParentList(lowest);
+    if(isParentListEmpty(L)) p = nullptr;
+    else {
+        insertParentsLast(lowest, createElmParents(L.first->info));
+        p = L.first->next;
+    }
+    while(p != nullptr)
+    {
+        if(p->info.scu == lowest.first->info.scu) insertParentsLast(lowest, createElmParents(p->info));
+        else if(p->info.scu < lowest.first->info.scu)
+        {
+            createParentList(lowest);
+            insertParentsLast(lowest, createElmParents(p->info));
+        }
+        p = p->next;
+    }
+
+    createParentList(highest);
+    if(isParentListEmpty(L)) p = nullptr;
+    else {
+        insertParentsLast(highest, createElmParents(L.first->info));
+        p = L.first->next;
+    }
+    while(p != nullptr)
+    {
+        if(p->info.scu == highest.first->info.scu) insertParentsLast(highest, createElmParents(p->info));
+        else if(p->info.scu > highest.first->info.scu)
+        {
+            createParentList(highest);
+            insertParentsLast(highest, createElmParents(p->info));
+        }
+        p = p->next;
+    }
 
     cout << "+---------------------------+---------------------+--------------------+" << endl;
 
     cout << "| ";
     cout << setw(25) << "SKS Tertinggi";
     cout << " | ";
-    if(highest == nullptr) cout << setw(19) << "<Nama MK>" << " | " << setw(18) << "<Jumlah SKS>";
-    else cout << setw(19) << highest->info.subjectName + " (" + highest->info.subjectCode + ")" << " | " << setw(18) << highest->info.scu;
-    cout << " |" << endl;
+    if(isParentListEmpty(highest)) cout << setw(19) << "<Nama MK>" << " | " << setw(18) << "<Jumlah SKS>";
+    else
+    {
+        cout << setw(19) << highest.first->info.subjectName + " (" + highest.first->info.subjectCode + ")" << " | " << setw(18) << highest.first->info.scu;
+        cout << " |" << endl;
+
+        p = highest.first->next;
+        while(p != nullptr)
+        {
+            cout << "| ";
+            cout << setw(25) << "";
+            cout << " | ";
+            cout << setw(19) << p->info.subjectName + " (" + p->info.subjectCode + ")" << " | " << setw(18) << "";
+            cout << " |" << endl;
+            p = p->next;
+        }
+    }
 
     cout << "+---------------------------+---------------------+--------------------+" << endl;
 
     cout << "| ";
     cout << setw(25) << "SKS Terendah";
     cout << " | ";
-    if(lowest == nullptr) cout << setw(19) << "<Nama MK>" << " | " << setw(18) << "<Jumlah SKS>";
-    else cout << setw(19) << lowest->info.subjectName + " (" + lowest->info.subjectCode + ")" << " | " << setw(18) << lowest->info.scu;
-    cout << " |" << endl;
+    if(isParentListEmpty(lowest)) cout << setw(19) << "<Nama MK>" << " | " << setw(18) << "<Jumlah SKS>";
+    else
+    {
+        cout << setw(19) << lowest.first->info.subjectName + " (" + lowest.first->info.subjectCode + ")" << " | " << setw(18) << lowest.first->info.scu;
+        cout << " |" << endl;
 
+        p = lowest.first->next;
+        while(p != nullptr)
+        {
+            cout << "| ";
+            cout << setw(25) << "";
+            cout << " | ";
+            cout << setw(19) << p->info.subjectName + " (" + p->info.subjectCode + ")" << " | " << setw(18) << "";
+            cout << " |" << endl;
+            p = p->next;
+        }
+    }
     cout << "+---------------------------+---------------------+--------------------+" << endl;
 
     cout << "Ketik 'next'/'prev' untuk melihat halaman sebelum atau setelah atau selain itu untuk kembali ke halaman utama: ";
